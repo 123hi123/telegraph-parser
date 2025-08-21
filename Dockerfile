@@ -20,7 +20,7 @@ COPY *.go ./
 RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o telegraph-bot .
 
 # 使用 Chrome 鏡像作為運行階段
-FROM zenika/alpine-chrome:with-chromium
+FROM zenika/alpine-chrome:latest
 
 # 切換到 root 用戶來安裝依賴
 USER root
