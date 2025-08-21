@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  telegraph-bot:
+    image: ghcr.io/123hi123/telegraph-parser:latest
+    container_name: telegraph-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_API_TOKEN=your-bot-token-here
+      # 可選環境變數 - 取消註釋以使用
+      # - HTTP_PROXY=http://proxy:8080
+      # - DEBUG=true
+    volumes:
+      - ./downloads:/app/downloads
+    # 如果需要網路配置，取消註釋以下行
+    # networks:
+    #   - bot-network
+
+# 如果需要自定義網路，取消註釋以下部分
+# networks:
+#   bot-network:
+#     driver: bridge
