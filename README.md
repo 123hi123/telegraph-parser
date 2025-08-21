@@ -11,6 +11,8 @@ docker run -d --name telegraph-bot \
   -v ./downloads:/app/downloads \
   -e TELEGRAM_API_TOKEN="你的bot-token" \
   --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  --shm-size=2gb \
   ghcr.io/123hi123/telegraph-parser:latest
 ```
 
@@ -115,6 +117,8 @@ docker run -d --name telegraph-bot \
   -v ./downloads:/app/downloads \
   -e TELEGRAM_API_TOKEN="your-bot-token" \
   --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  --shm-size=2gb \
   ghcr.io/123hi123/telegraph-parser:latest
 ```
 
@@ -127,11 +131,16 @@ docker run -d --name telegraph-bot \
 docker build -t telegraph-image-bot .
 
 # 2. 運行容器
-docker run -d --name telegraph-bot \
-  -v ./downloads:/app/downloads \
-  -e TELEGRAM_API_TOKEN="your-bot-token" \
-  --restart unless-stopped \
+```bash
+# 2. 運行容器
+docker run -d --name telegraph-bot 
+  -v ./downloads:/app/downloads 
+  -e TELEGRAM_API_TOKEN="your-bot-token" 
+  --restart unless-stopped 
+  --security-opt seccomp=unconfined 
+  --shm-size=2gb 
   telegraph-image-bot
+```
 ```
 
 ### 完整配置示例
@@ -143,6 +152,8 @@ docker run -d --name telegraph-bot \
   -e HTTP_PROXY="http://proxy:8080" \
   -e DEBUG="true" \
   --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  --shm-size=2gb \
   ghcr.io/123hi123/telegraph-parser:latest
 ```
 
@@ -195,6 +206,64 @@ docker-compose up -d
 - ✅ **支援私聊模式** - 與 Bot 直接對話
 - ✅ 支援代理設置，適用於網路受限環境
 - ✅ **自動清理機制** - 發送完成後自動刪除所有臨時文件
+
+## 故障排除
+
+### Docker 中的 Chrome 沙盒錯誤
+
+如果在 Docker 中遇到以下錯誤：
+```
+Failed to move to new namespace: PID namespaces supported, Network namespace supported, but failed: errno = Operation not permitted
+```
+
+**解決方案 1：** 使用推薦的 Docker 運行參數（已包含在上述命令中）：
+```bash
+docker run -d --name telegraph-bot \
+  -v ./downloads:/app/downloads \
+  -e TELEGRAM_API_TOKEN="your-bot-token" \
+  --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  --shm-size=2gb \
+  ghcr.io/123hi123/telegraph-parser:latest
+```
+
+**解決方案 2：** 如果仍有問題，可以添加更多權限：
+```bash
+docker run -d --name telegraph-bot \
+  -v ./downloads:/app/downloads \
+  -e TELEGRAM_API_TOKEN="your-bot-token" \
+  --restart unless-stopped \
+  --security-opt seccomp=unconfined \
+  --cap-add=SYS_ADMIN \
+  --shm-size=2gb \
+  ghcr.io/123hi123/telegraph-parser:latest
+```
+
+**解決方案 3：** 對於某些 VPS 環境，可能需要特權模式：
+```bash
+docker run -d --name telegraph-bot \
+  -v ./downloads:/app/downloads \
+  -e TELEGRAM_API_TOKEN="your-bot-token" \
+  --restart unless-stopped \
+  --privileged \
+  --shm-size=2gb \
+  ghcr.io/123hi123/telegraph-parser:latest
+```
+
+### 記憶體不足錯誤
+
+如果遇到記憶體相關錯誤，增加共享記憶體：
+```bash
+--shm-size=4gb  # 增加到 4GB
+```
+
+### 代理設置問題
+
+如果在有代理的環境中使用，確保正確設置環境變數：
+```bash
+-e HTTP_PROXY="http://your-proxy:port" \
+-e HTTPS_PROXY="http://your-proxy:port"
+```
 
 ## 示例
 

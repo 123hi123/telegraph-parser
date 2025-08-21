@@ -12,6 +12,9 @@ services:
       # - DEBUG=true
     volumes:
       - ./downloads:/app/downloads
+    security_opt:
+      - seccomp:unconfined
+    shm_size: '2gb'
     # 如果需要網路配置，取消註釋以下行
     # networks:
     #   - bot-network
