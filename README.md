@@ -18,6 +18,32 @@ docker run -d --name telegraph-bot \
 
 > **注意**：請將 `你的bot-token` 替換為你從 [@BotFather](https://t.me/BotFather) 獲得的實際 token。
 
+## 🎯 Qwen Refresh Token 獲取
+
+如果您需要獲取 Qwen Chat 的 refresh token，我們提供了完整的工具集：
+
+### 一鍵獲取（推薦）
+```bash
+# 進入工具目錄
+cd refreshtoken/qwenchat/
+
+# 安裝依賴
+pip install DrissionPage
+
+# 一鍵獲取
+python3 one_click_token.py
+```
+
+**只需要：**
+1. 運行腳本 → 2. 手動登入一次 → 3. 點擊授權 → 4. 完成！
+
+### 完整工具集
+查看 [refreshtoken/qwenchat/](refreshtoken/qwenchat/) 目錄獲取：
+- 📖 詳細操作指南
+- 🛠️ 多種腳本選項（Python、Node.js、Go、Shell）
+- 🔍 Client ID 自動發現工具
+- 📋 技術文檔和故障排除
+
 ## 功能特点
 
 - ✅ 自動檢測消息中的 `telegra.ph` 鏈接
